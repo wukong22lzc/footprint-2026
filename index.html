@@ -6,18 +6,18 @@
 <title>2026 城市足迹 · 从宜昌出发</title>
 <style>
 :root{
-  --bg:#0b0b0c; --ink:#f3efe4; --chalk:#e9e4d6; --dim:#9a9484;
-  --hot:#ff6a4d; --hot2:#ffb347; --line:rgba(255,106,77,.55);
+  --bg:#05070d; --ink:#f3efe4; --chalk:#e9e4d6; --dim:#9a9484;
+  --hot:#5aa6ff; --hot2:#a5d3ff; --line:rgba(90,166,255,.55);
   --hand:'Chalkboard SE','Comic Sans MS','Yuanti SC','YouYuan','PingFang SC','Microsoft YaHei',sans-serif;
   --cn:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+html,body{background:#05070d;color:var(--ink);-webkit-font-smoothing:antialiased;}
 body{
   font-family:var(--cn);
   min-height:100vh;
   background:
-    radial-gradient(1200px 700px at 50% 38%, #17171a 0%, #0c0c0e 55%, #070708 100%);
+    radial-gradient(1200px 700px at 50% 38%, #0f1a2e 0%, #0a0f1b 55%, #05070d 100%);
   overflow-x:hidden;
 }
 body::before{
@@ -43,17 +43,17 @@ h1 em{font-style:normal;color:var(--hot);}
 .mapbox{position:relative;width:100%;aspect-ratio:1024/768;user-select:none;--k:1;}
 .mapbg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;opacity:.98;pointer-events:none;filter:contrast(1.06);}
 svg.rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
-.ray{fill:none;stroke:#ff6a4d;stroke-width:2px;stroke-linecap:round;opacity:.5;
-  stroke-dasharray:7 6;filter:drop-shadow(0 0 4px rgba(255,106,77,.6));transition:opacity .25s,stroke .25s,stroke-width .25s;}
-.ray.on{opacity:1;stroke:#ffc46b;stroke-width:3px;}
+.ray{fill:none;stroke:#5aa6ff;stroke-width:2px;stroke-linecap:round;opacity:.5;
+  stroke-dasharray:7 6;filter:drop-shadow(0 0 4px rgba(90,166,255,.6));transition:opacity .25s,stroke .25s,stroke-width .25s;}
+.ray.on{opacity:1;stroke:#8fd0ff;stroke-width:3px;}
 .ray.dim{opacity:.1;}
 .mk{position:absolute;width:0;height:0;display:block;cursor:pointer;background:none;border:0;color:inherit;padding:0;margin:0;overflow:visible;z-index:3;}
 .mk::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;}
-.dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#ff6a4d;
-  box-shadow:0 0 0 3px rgba(255,106,77,.2),0 0 14px rgba(255,106,77,.85);transition:transform .2s,background .2s,width .2s,height .2s;}
+.dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#5aa6ff;
+  box-shadow:0 0 0 3px rgba(90,166,255,.2),0 0 14px rgba(90,166,255,.85);transition:transform .2s,background .2s,width .2s,height .2s;}
 .mk.fs-big .dot{width:12px;height:12px;}
-.mk.fs-home .dot{width:14px;height:14px;background:#ff7a55;box-shadow:0 0 0 4px rgba(255,170,90,.22),0 0 24px rgba(255,140,90,.95);}
-.mk.fs-home .dot::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:1px solid rgba(255,190,120,.65);animation:pulse 2.4s infinite ease-out;}
+.mk.fs-home .dot{width:14px;height:14px;background:#6fb2ff;box-shadow:0 0 0 4px rgba(120,185,255,.22),0 0 24px rgba(130,190,255,.95);}
+.mk.fs-home .dot::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:1px solid rgba(150,205,255,.65);animation:pulse 2.4s infinite ease-out;}
 @keyframes pulse{0%{transform:translate(-50%,-50%) scale(.9);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
 .lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:calc(var(--fs,15px) * var(--k));
   transform:translate(var(--lx,1.2em),var(--ly,-0.7em));pointer-events:none;line-height:1.05;}
@@ -63,7 +63,9 @@ svg.rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;point
   text-shadow:0 0 6px #000,0 0 14px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.8);transition:color .2s;}
 .lab .en{display:block;font-family:var(--hand);font-size:.46em;letter-spacing:.22em;color:#9d9686;margin-top:.2em;
   text-shadow:0 0 8px #000,0 0 14px #000;}
-.lab .poi{display:block;font-family:var(--hand);font-size:.56em;color:#ffc46b;margin-top:.25em;letter-spacing:.05em;
+.lab .vis{display:block;font-family:var(--hand);font-size:.5em;color:#a5d3ff;margin-top:.22em;letter-spacing:.05em;
+  text-shadow:0 0 8px #000,0 0 14px #000;}
+.lab .poi{display:block;font-family:var(--hand);font-size:.56em;color:#8fd0ff;margin-top:.25em;letter-spacing:.05em;
   text-shadow:0 0 8px #000,0 0 14px #000;}
 .mk:hover .dot,.mk:focus-visible .dot{transform:translate(-50%,-50%) scale(1.6);background:#fff;}
 .mk:hover .lab .cn,.mk:focus-visible .lab .cn{color:#fff3cf;}
@@ -78,13 +80,13 @@ svg.rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;point
 .chip{font-family:var(--hand);font-size:14px;letter-spacing:.06em;color:#d9d3c2;background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;cursor:pointer;transition:.2s;}
 .chip small{color:#8f897a;margin-left:6px;font-size:11px;}
-.chip:hover{border-color:var(--hot);color:#fff;background:rgba(255,106,77,.12);}
-.chip.on{border-color:var(--hot);color:#fff;background:rgba(255,106,77,.2);}
+.chip:hover{border-color:var(--hot);color:#fff;background:rgba(90,166,255,.12);}
+.chip.on{border-color:var(--hot);color:#fff;background:rgba(90,166,255,.2);}
 footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#6f6a5e;font-size:11px;letter-spacing:.12em;font-family:var(--hand);}
 
 /* drawer */
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,100vw);z-index:40;
-  background:linear-gradient(180deg,#141416,#0c0c0e);border-left:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#0e1626,#080b14);border-left:1px solid rgba(255,255,255,.08);
   box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);
   display:flex;flex-direction:column;}
 .drawer.open{transform:none;}
@@ -99,7 +101,7 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
 .chips.poi{margin:0;padding:12px 22px 0;}
 .dbody{overflow-y:auto;padding:16px 22px 30px;}
 .grid{columns:2;column-gap:10px;}
-.card{break-inside:avoid;margin:0 0 10px;border-radius:10px;overflow:hidden;background:#161618;cursor:zoom-in;position:relative;
+.card{break-inside:avoid;margin:0 0 10px;border-radius:10px;overflow:hidden;background:#0d1220;cursor:zoom-in;position:relative;
   box-shadow:0 6px 22px rgba(0,0,0,.35);}
 .card img{display:block;width:100%;height:auto;transition:transform .5s;}
 .card:hover img{transform:scale(1.04);}
@@ -116,11 +118,11 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
 .lb .bar small{color:#b3ac99;font-size:13px;}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
   background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer;transition:.2s;}
-.nav:hover{border-color:var(--hot);background:rgba(255,106,77,.18);}
+.nav:hover{border-color:var(--hot);background:rgba(90,166,255,.18);}
 .prev{left:18px}.next{right:18px}
 .lbclose{position:absolute;right:20px;top:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
   background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:.2s;}
-.nav:hover,.lbclose:hover{border-color:var(--hot);background:rgba(255,106,77,.22);}
+.nav:hover,.lbclose:hover{border-color:var(--hot);background:rgba(90,166,255,.22);}
 .close:hover{border-color:var(--hot);color:#fff;}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:35;}
 .scrim.show{opacity:1;pointer-events:auto;}
@@ -131,9 +133,10 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
   h1{font-size:34px;}
   .counts{gap:18px;}
   .counts div b{font-size:22px;}
-  .mapbox{--k:.62;aspect-ratio:1/1.02;}
+  .mapbox{--k:.62;}
   .lab .en{display:none;}
   .lab .poi{font-size:.6em;}
+  .lab .vis{display:none;}
   .mapbg{object-fit:contain;}
   .drawer{width:100vw;height:86dvh;top:auto;bottom:0;border-left:0;border-top:1px solid rgba(255,255,255,.1);
     border-radius:18px 18px 0 0;transform:translateY(105%);}
@@ -149,12 +152,11 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
   <header>
     <div>
       <div class="kicker">2026 · CITY FOOTPRINT</div>
-      <h1>从<em>宜昌</em>出发的 2026</h1>
-      <p class="sub">一颗红点，十条出发线，<b>32 张</b>在路上拍下的照片。<br>点一点地图上的城市，翻翻我在那里留下的画面。</p>
+      <h1>Edward's <em>2026</em></h1>
+      <p class="sub">点一点地图上的城市，翻翻我在那里留下的画面。</p>
     </div>
     <div class="counts">
       <div><b>11</b><span>座城市</span></div>
-      <div><b>10</b><span>条出发线</span></div>
       <div><b>32</b><span>张照片</span></div>
     </div>
   </header>
@@ -163,14 +165,13 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
     <div class="mapbox" id="mapbox">
       <img class="mapbg" src="img/map.jpg" alt="手绘中国地图">
       <svg class="rays" id="rays" viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="hint">✎ 手绘地图上的 <b>红点</b> 都点得开</div>
+      <div class="hint">✎ 点一点地图上的 <b>城市</b>，翻翻那里的照片</div>
     </div>
     <div class="chips" id="chips"></div>
   </div>
 
   <footer>
     <span>YICHANG → CHENGDU · CHONGQING · WUHAN · SHANGHAI · HANGZHOU · GUILIN · BEIHAI · HUIZHOU · SHENZHEN · SHANTOU</span>
-    <span>2026 · 一个人走过的路</span>
   </footer>
 </div>
 
@@ -251,6 +252,7 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
     b.dataset.city=c.id;
     var html='<span class="dot"></span><span class="lab '+L.al+'" style="--fs:'+L.fs+'px;--lx:'+L.lx+'em;--ly:'+L.ly+'em">';
     html+='<span class="cn">'+c.name+'</span>';
+    if(c.visits) html+='<span class="vis">抵达 '+c.visits+' 次</span>';
     if(c.poi) html+='<span class="poi">'+c.poi+'</span>';
     html+='<span class="en">'+c.en+'</span></span>';
     b.innerHTML=html;
@@ -292,7 +294,7 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-
     dName.textContent=c.name; dEn.textContent=c.en;
     var dates=list.map(function(p){return p.date;}).sort();
     var range=dates[0]===dates[dates.length-1]?dates[0]:dates[0].slice(5).replace('.','/')+' — '+dates[dates.length-1].slice(5).replace('.','/');
-    dSub.innerHTML=(c.id==='yichang'?'出发地 · ':'')+'<b>'+list.length+' 张</b> · '+range;
+    dSub.innerHTML=(c.visits?'已抵达 <b>'+c.visits+' 次</b> · ':'')+'<b>'+list.length+' 张</b> · '+range;
     // poi filter chips
     dPoi.innerHTML='';
     if(c.poi){
